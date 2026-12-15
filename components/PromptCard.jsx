@@ -101,30 +101,28 @@ const PromptCard = ({ post, handleTagClick, handleEdit, handleDelete }) => {
     return (
         <div className='prompt_card'>
             <div className="flex flex-wrap justify-between items-start gap-5">
-                <div className='flex-1 flex justify-start items-center gap-3 cursor-pointer' onClick={handleProfileClick}>
+                <button type='button' className='flex-1 flex justify-start items-center gap-3 text-left' onClick={handleProfileClick}>
                     <Image
                         src={post.creator.image || '/assets/images/logo.svg'}
-                        alt='user-image'
+                        alt=''
                         width={40}
                         height={40}
                         className='rounded-full object-contain'
                     />
 
-                    <div className="flex flex-col">
-                        <h3 className='font-satoshi font-semibold text-gray-900'>{post.creator.username}</h3>
-                    </div>
-                </div>
-                <div className="copy_btn" onClick={handleCopy}>
+                    <span className='font-satoshi font-semibold text-gray-900'>{post.creator.username}</span>
+                </button>
+                <button type='button' className="copy_btn" aria-label={copied ? 'Copied' : 'Copy prompt'} onClick={handleCopy}>
                     <Image
                         src={copied === post.prompt ? '/assets/icons/tick.svg' : '/assets/icons/copy.svg'}
-                        alt='copy-to-clipboard'
+                        alt=''
                         width={12}
                         height={12}
                     />
-                </div>
+                </button>
             </div>
             <p className='my-4 font-satoshi text-medium text-gray-700'>{post.prompt}</p>
-            <p className='font-inter text-sm blue_gradient cursor-pointer' onClick={() => handleTagClick && handleTagClick(post.tag)}>#{post.tag}</p>
+            <button type='button' className='font-inter text-sm blue_gradient text-left' onClick={() => handleTagClick && handleTagClick(post.tag)}>#{post.tag}</button>
             <div className="flex items-end justify-around mt-2 gap-5">
                 <div className="flex justify-center gap-3">
                     <div>
@@ -167,8 +165,8 @@ const PromptCard = ({ post, handleTagClick, handleEdit, handleDelete }) => {
             {/* check to see if current user is creator of the post and if they are on profile page, show edit and delete */}
             {session?.user.id === post.creator._id && pathName === '/profile' && (
                 <div className="mt-5 flex-center gap-4 border-t border-gray-200 pt-3">
-                    <p className="font-inter font-semibold text-sm custom_gradient cursor-pointer" onClick={handleEdit}>Edit</p>
-                    <p className="font-inter font-semibold text-sm custom_gradient_2 cursor-pointer" onClick={handleDelete}>Delete</p>
+                    <button type="button" className="font-inter font-semibold text-sm custom_gradient" onClick={handleEdit}>Edit</button>
+                    <button type="button" className="font-inter font-semibold text-sm custom_gradient_2" onClick={handleDelete}>Delete</button>
                 </div>
             )}
         </div>

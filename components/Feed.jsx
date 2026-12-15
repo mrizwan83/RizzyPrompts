@@ -92,6 +92,7 @@ const Feed = () => {
             <form className='relative w-full flex-center' onSubmit={(e) => e.preventDefault()}>
                 <input
                     type='text'
+                    aria-label='Search prompts'
                     placeholder='Search for a tag or a username'
                     value={searchText}
                     onChange={handleSearchChange}

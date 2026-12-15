@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:watch": "playwright test --ui"
   },
   "dependencies": {
     "autoprefixer": "^10.4.14",
@@ -22,5 +25,10 @@
   },
   "overrides": {
     "postcss": "$postcss"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "mongodb-memory-server-core": "^12.0.0"
   }
 }

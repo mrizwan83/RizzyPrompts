@@ -1,0 +1,47 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # MongoDB has no download for newer Ubuntu versions yet.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      report: ${{ steps.report.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      # The quick checks go first, so a big problem shows up early.
+      - run: npm run test:smoke -- --reporter=github --trace=off
+      - run: npm test
+      # The report is published even when a test fails, so it always shows the latest result.
+      - id: report
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: playwright-report
+
+  report:
+    if: ${{ !cancelled() && needs.test.outputs.report == 'success' }}
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

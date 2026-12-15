@@ -1,5 +1,7 @@
 # RizzyPrompts
 
+[![Tests](https://github.com/mrizwan83/RizzyPrompts/actions/workflows/tests.yml/badge.svg)](https://mrizwan83.github.io/RizzyPrompts/)
+
 Find, share and vote on AI prompts.
 
 **[Open RizzyPrompts](https://rizzy-prompts.vercel.app)**
@@ -35,6 +37,20 @@ You need Node 24, a MongoDB database, and sign-in keys from [Google](https://con
    NEXTAUTH_SECRET=any-long-random-text
    ```
 3. Run `npm run dev` and open http://localhost:3000
+
+## Tests
+
+The browser tests use [Playwright](https://playwright.dev/) to go through the site as a visitor would, on a computer and a phone, and check accessibility with axe. They run on a throwaway database with made-up people, and need no sign-in keys:
+
+```
+npx playwright install chromium
+npm run build
+npm run test:smoke   # the quick, most important checks
+npm test             # every browser test
+npm run test:watch   # pick tests and watch them run, step by step
+```
+
+Everything runs on GitHub for every change. **[See the latest test report](https://mrizwan83.github.io/RizzyPrompts/)**: pick a test to see its steps, watch the recording, or open the full replay with the test code beside it.
 
 ## License
 
