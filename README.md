@@ -50,7 +50,7 @@ npm test             # every browser test
 npm run test:watch   # pick tests and watch them run, step by step
 ```
 
-Everything runs on GitHub for every change. **[See the latest test report](https://mrizwan83.github.io/RizzyPrompts/)**: pick a test to see its steps, watch the recording, or open the full replay with the test code beside it.
+Everything runs on GitHub for every change, and the site only updates after the tests pass. **[See the latest test report](https://mrizwan83.github.io/RizzyPrompts/)**: pick a test to see its steps, watch the recording, or open the full replay with the test code beside it.
 
 ## License
 
