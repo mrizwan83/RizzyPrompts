@@ -1,82 +1,41 @@
-# RizzyPrompts - Discover, Share, and Create Prompts for AI
+# RizzyPrompts
 
-![RizzyPrompts Logo](/public/assets/images/logo.svg) 
+Find, share and vote on AI prompts.
 
-RizzyPrompts is a modern Next.js 16 full-stack application that allows users to explore a collection of AI prompts, share their own ideas, collaborate with others, and vote on the most inspiring prompts in the field of artificial intelligence.
+**[Open RizzyPrompts](https://rizzy-prompts.vercel.app)**
 
-## Installation
+![The RizzyPrompts home page](docs/home.jpg)
 
-To run RizzyPrompts locally, follow these steps:
+## What you can do
 
-1. Clone the repository:
+* Browse prompts, or search by tag or username
+* Copy a prompt with one click
+* Sign in with Google or GitHub
+* Post, edit and delete your own prompts
+* Vote prompts up or down
 
-```bash
-git clone https://github.com/mrizwan83/RizzyPrompts.git
-```
+## Built with
 
-2. Navigate to the project directory and install dependencies:
+Next.js, React, MongoDB, NextAuth and Tailwind CSS. It runs on Vercel.
 
-```bash
-cd RizzyPrompts
-npm install
-```
+## Run it yourself
 
-3. Set up the required environment variables:
+You need Node 24, a MongoDB database, and sign-in keys from [Google](https://console.cloud.google.com/apis/credentials) and [GitHub](https://github.com/settings/developers).
 
-Ensure you have the necessary API keys for Google, GitHub, and MongoDB, and place them in the .env file:
+1. Run `npm install`
+2. Create a file named `.env`:
 
-```plaintext
-GOOGLE_ID=your-google-client-id
-GOOGLE_CLIENT_SECRET=your-google-client-secret
-GITHUB_ID=your-github-client-id
-GITHUB_SECRET=your-github-client-secret
-MONGODB_URI=your-mongodb-uri
-NEXTAUTH_URL=http://localhost:3000
-NEXTAUTH_SECRET=any-long-random-string
-```
-
-4. Start the development server:
-
-```bash
-npm run dev
-```
-
-5. Open http://localhost:3000 in your browser to view the application.
-
-## Usage
-
-Explore a curated collection of AI prompts, share your own ideas, collaborate with other users to refine prompt ideas, and vote on the most inspiring prompts to showcase the community's favorites.
-
-## Technologies Used
-
-RizzyPrompts is built with the following technologies:
-
-- Next.js 16
-- NextAuth for authentication
-- MongoDB for data storage
-- Tailwind CSS for styling
-- OAuth with Google and GitHub for seamless authentication
-
-## Deployment
-
-RizzyPrompts is deployed on Vercel and can be accessed at https://rizzy-prompts.vercel.app.
-
-## Contributing
-
-We welcome contributions from the community. To contribute to RizzyPrompts, please follow these guidelines:
-
-1. Fork the repository and create a new branch for your contributions.
-2. Make your changes and test them thoroughly.
-3. Submit a pull request with a clear description of your changes and their purpose.
+   ```
+   GOOGLE_ID=your-google-client-id
+   GOOGLE_CLIENT_SECRET=your-google-client-secret
+   GITHUB_ID=your-github-client-id
+   GITHUB_SECRET=your-github-client-secret
+   MONGODB_URI=your-mongodb-address
+   NEXTAUTH_URL=http://localhost:3000
+   NEXTAUTH_SECRET=any-long-random-text
+   ```
+3. Run `npm run dev` and open http://localhost:3000
 
 ## License
 
-RizzyPrompts is licensed under the MIT License.
-
-## Live Demo
-
-Visit https://rizzy-prompts.vercel.app to see a live demo of RizzyPrompts.
-
-## Contact Information
-
-If you have any questions or need support, you can reach out to the project maintainer via email: mhrizwandev@gmail.com or connect on [LinkedIn](https://www.linkedin.com/in/mohammad-h-rizwan/).
+MIT
