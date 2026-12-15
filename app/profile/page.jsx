@@ -19,8 +19,8 @@ const ProfilePage = () => {
             setLoaderVisible(true);
             try {
                 const response = await fetch(`/api/users/${session?.user.id}/posts`);
-                const data = await response.json();
-                setPosts(data);
+                if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+                setPosts(await response.json());
             } catch (error) {
                 console.error("Error fetching posts:", error);
             } finally {
@@ -30,7 +30,7 @@ const ProfilePage = () => {
         if (session?.user.id) {
             fetchPosts();
         }
-    }, []);
+    }, [session?.user?.id]);
 
     const handleEdit = (post) => {
         router.push(`/update-prompt?id=${post._id}`);
@@ -41,9 +41,10 @@ const ProfilePage = () => {
 
         if (hasConfirmed) {
             try {
-                await fetch(`/api/prompt/${post._id.toString()}`, {
+                const response = await fetch(`/api/prompt/${post._id.toString()}`, {
                     method: 'DELETE'
                 });
+                if (!response.ok) throw new Error(`Request failed: ${response.status}`);
                 // remove the deleted post from frontend
                 const filteredPosts = posts.filter((p) => p._id !== post._id);
                 setPosts(filteredPosts);

@@ -1,49 +1,64 @@
 import { connectToDB } from "@utils/database";
+import { getUserId } from "@utils/auth";
+import { json, isValidId, readPromptBody, PUBLIC_USER } from "@utils/prompts";
 import Prompt from "@models/prompt";
-// Get
+
+// finds a prompt only if the logged in user wrote it
+const findOwnPrompt = async (id) => {
+    const userId = await getUserId();
+    if (!userId) return { denied: json({ error: "Please sign in" }, 401) };
+    if (!isValidId(id)) return { denied: json({ error: "Prompt not found" }, 404) };
+
+    await connectToDB();
+    const prompt = await Prompt.findById(id);
+    if (!prompt) return { denied: json({ error: "Prompt not found" }, 404) };
+    if (prompt.creator?.toString() !== userId) {
+        return { denied: json({ error: "You can only change your own prompts" }, 403) };
+    }
+    return { prompt };
+};
+
 export const GET = async (req, { params }) => {
+    const { id } = await params;
     try {
+        if (!isValidId(id)) return json({ error: "Prompt not found" }, 404);
         await connectToDB();
-        // get all prompts populate the creator from the db
-        const prompt = await Prompt.findById(params.id).populate('creator');
-        if (!prompt) {
-            return new Response("Prompt not found!", { status: 404 });
-        }
-        return new Response(JSON.stringify(prompt), { status: 200 })
+        const prompt = await Prompt.findById(id).populate("creator", PUBLIC_USER);
+        return prompt ? json(prompt) : json({ error: "Prompt not found" }, 404);
     } catch (error) {
-        return new Response("Failed to fetch prompt!", { status: 500 })
+        console.error(error);
+        return json({ error: "Failed to fetch the prompt" }, 500);
     }
-}
-// update
+};
+
 export const PATCH = async (req, { params }) => {
-    const { prompt, tag } = await req.json();
+    const { id } = await params;
     try {
-        await connectToDB();
-        // find the prompt
-        const existingPrompt = await Prompt.findById(params.id);
-        if (!existingPrompt) {
-            return new Response("Prompt not found!", { status: 404 });
-        }
-        // update the prompt
-        existingPrompt.prompt = prompt;
-        existingPrompt.tag = tag;
-        // save to db
-        await existingPrompt.save();
-        // send back updated prompt
-        return new Response(JSON.stringify(existingPrompt), { status: 200 })
-    } catch (error) {
-        return new Response("Failed to update the prompt!", { status: 500 })
-    }
-}
+        const { prompt, denied } = await findOwnPrompt(id);
+        if (denied) return denied;
 
-// delete
-export const DELETE = async (request, { params }) => {
+        const body = await readPromptBody(req);
+        if (!body) return json({ error: "A prompt and a tag are required" }, 400);
+
+        prompt.set(body);
+        await prompt.save();
+        return json(prompt);
+    } catch (error) {
+        console.error(error);
+        return json({ error: "Failed to update the prompt" }, 500);
+    }
+};
+
+export const DELETE = async (req, { params }) => {
+    const { id } = await params;
     try {
-        await connectToDB();
-        await Prompt.findByIdAndRemove(params.id);
+        const { prompt, denied } = await findOwnPrompt(id);
+        if (denied) return denied;
 
-        return new Response("Prompt deleted successfully", { status: 200 });
+        await prompt.deleteOne();
+        return json({ message: "Prompt deleted" });
     } catch (error) {
-        return new Response("Failed to delete prompt", { status: 500 });
+        console.error(error);
+        return json({ error: "Failed to delete the prompt" }, 500);
     }
-}
+};

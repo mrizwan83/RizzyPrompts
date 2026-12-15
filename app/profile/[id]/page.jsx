@@ -1,10 +1,11 @@
 "use client";
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 
 import Profile from '@components/Profile';
 
-const ProfilePage = ({ params }) => {
+const ProfilePage = () => {
+    const { id } = useParams();
     // get the name from the params
     const searchParams = useSearchParams();
     const userName = searchParams.get("name");
@@ -15,13 +16,18 @@ const ProfilePage = ({ params }) => {
     useEffect(() => {
         const fetchPosts = async () => {
             setLoaderVisible(true);
-            const response = await fetch(`/api/users/${params?.id}/posts`);
-            const data = await response.json();
-            setPosts(data);
-            setLoaderVisible(false);
+            try {
+                const response = await fetch(`/api/users/${id}/posts`);
+                if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+                setPosts(await response.json());
+            } catch (error) {
+                console.error("Error fetching posts:", error);
+            } finally {
+                setLoaderVisible(false);
+            }
         }
-        if (params?.id) fetchPosts();
-    }, [params.id]);
+        if (id) fetchPosts();
+    }, [id]);
 
     return (
         <Profile

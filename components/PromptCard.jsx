@@ -14,14 +14,9 @@ const PromptCard = ({ post, handleTagClick, handleEdit, handleDelete }) => {
     const [voted, setVoted] = useState(false); // Track whether the user has voted (first time vote)
     const [clientPost, setClientPost] = useState(post)
 
-    const checkTheVotes = async () => {
-        const alreadyVoted = clientPost.votedBy.includes(session?.user?.id)
-        setVoted(alreadyVoted);
-    }
-
     useEffect(() => {
-        checkTheVotes();
-    }, null);
+        setVoted(clientPost.votedBy.includes(session?.user?.id));
+    }, [clientPost, session?.user?.id]);
 
     // votes
     // we should show buttons to upvote or downvote if the logged in user has not voted
@@ -32,10 +27,6 @@ const PromptCard = ({ post, handleTagClick, handleEdit, handleDelete }) => {
         try {
             const response = await fetch(`/api/prompt/${post._id}/upvote`, {
                 method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ userId: session?.user.id }),
             });
             const data = await response.json();
             if (response.ok) {
@@ -56,10 +47,6 @@ const PromptCard = ({ post, handleTagClick, handleEdit, handleDelete }) => {
         try {
             const response = await fetch(`/api/prompt/${post._id}/downvote`, {
                 method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ userId: session.user.id }),
             });
             const data = await response.json();
             if (response.ok) {
@@ -81,10 +68,6 @@ const PromptCard = ({ post, handleTagClick, handleEdit, handleDelete }) => {
         try {
             const response = await fetch(`/api/prompt/${post._id}/votechange`, {
                 method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ userId: session.user.id }),
             });
             const data = await response.json();
             if (response.ok) {
@@ -120,7 +103,7 @@ const PromptCard = ({ post, handleTagClick, handleEdit, handleDelete }) => {
             <div className="flex flex-wrap justify-between items-start gap-5">
                 <div className='flex-1 flex justify-start items-center gap-3 cursor-pointer' onClick={handleProfileClick}>
                     <Image
-                        src={post.creator.image}
+                        src={post.creator.image || '/assets/images/logo.svg'}
                         alt='user-image'
                         width={40}
                         height={40}

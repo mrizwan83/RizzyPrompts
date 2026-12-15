@@ -21,6 +21,7 @@ const PromptCardList = ({ data, handleTagClick }) => {
 
 const Feed = () => {
     const [loaderVisible, setLoaderVisible] = useState(true);
+    const [failed, setFailed] = useState(false);
 
     // search states 
     // searchText will be used to display the search params to client
@@ -33,10 +34,11 @@ const Feed = () => {
     const fetchPosts = async () => {
         try {
             const response = await fetch('/api/prompt');
-            const data = await response.json();
-            setPosts(data);
+            if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+            setPosts(await response.json());
         } catch (error) {
             console.error('Error fetching posts:', error);
+            setFailed(true);
         } finally {
             setLoaderVisible(false);
         }
@@ -49,12 +51,9 @@ const Feed = () => {
 
     // filter the prompts with the search params
     const filterPrompts = (searchInput) => {
-        const regex = new RegExp(searchInput, "i"); // the "i" flag is for case-insensitive search
-        // use direct return on filter func
+        const search = searchInput.toLowerCase();
         return posts.filter((ele) => (
-            regex.test(ele.creator.username) ||
-            regex.test(ele.tag) ||
-            regex.test(ele.prompt)
+            [ele.creator.username, ele.tag, ele.prompt].some((text) => text.toLowerCase().includes(search))
         ));
     };
 
@@ -90,7 +89,7 @@ const Feed = () => {
 
     return (
         <section className='feed'>
-            <form className='relative w-full flex-center'>
+            <form className='relative w-full flex-center' onSubmit={(e) => e.preventDefault()}>
                 <input
                     type='text'
                     placeholder='Search for a tag or a username'
@@ -101,6 +100,8 @@ const Feed = () => {
                 />
             </form>
             {/* Search prompts or all prompts on feed */}
+
+            {failed && <p className='mt-16 text-gray-600'>Prompts couldn&apos;t be loaded. Please try again later.</p>}
 
             {loaderVisible ? (<Loader />) : (<PromptCardList
                 data={searchText ? searchedResults : posts}

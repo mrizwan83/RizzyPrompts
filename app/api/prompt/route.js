@@ -1,22 +1,22 @@
 import { connectToDB } from "@utils/database";
+import { json, PUBLIC_USER } from "@utils/prompts";
 import Prompt from "@models/prompt";
 
-export const GET = async (req) => {
+export const dynamic = "force-dynamic";
+
+export const GET = async () => {
     try {
         await connectToDB();
+        const prompts = await Prompt.find({}).populate("creator", PUBLIC_USER).lean();
 
-        const prompts = await Prompt.find({})
-            .populate('creator')
-            .lean(); // Convert Mongoose documents to plain JavaScript objects
+        const visible = prompts
+            .filter((prompt) => prompt.creator) // skip prompts whose author was deleted
+            .map((prompt) => ({ ...prompt, voteCount: prompt.upvotes - prompt.downvotes }))
+            .sort((a, b) => b.voteCount - a.voteCount);
 
-        // Calculate voteCount for each prompt and sort them
-        prompts.forEach((prompt) => {
-            prompt.voteCount = prompt.upvotes - prompt.downvotes;
-        });
-        prompts.sort((a, b) => b.voteCount - a.voteCount);
-
-        return new Response(JSON.stringify(prompts), { status: 200 });
+        return json(visible);
     } catch (error) {
-        return new Response("Failed to fetch all prompts!", { status: 500 });
+        console.error(error);
+        return json({ error: "Failed to fetch all prompts" }, 500);
     }
 };

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 import Form from '@components/Form';
@@ -18,6 +18,7 @@ const EditPrompt = () => {
     useEffect(() => {
         const getPromptDetails = async () => {
             const response = await fetch(`/api/prompt/${promptId}`);
+            if (!response.ok) return;
             const data = await response.json();
 
             setPost({
@@ -62,4 +63,11 @@ const EditPrompt = () => {
     )
 }
 
-export default EditPrompt;
+// useSearchParams needs a Suspense boundary
+const EditPromptPage = () => (
+    <Suspense>
+        <EditPrompt />
+    </Suspense>
+);
+
+export default EditPromptPage;

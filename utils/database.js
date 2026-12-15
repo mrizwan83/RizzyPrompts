@@ -1,27 +1,13 @@
-import mongoose from 'mongoose';
-
-// track the database connection
-let isConnected = false;
+import mongoose from "mongoose";
 
 export const connectToDB = async () => {
-    mongoose.set('strictQuery', true);
+    // 1 = connected; serverless functions reuse the connection between calls
+    if (mongoose.connection.readyState === 1) return;
 
-    if (isConnected) {
-        console.log("MongoDB is already connected");
-        return;
-    }
-
-    try {
-        await mongoose.connect(process.env.MONGODB_URI, {
-            dbName: "share_prompt",
-            useNewUrlParser: true,
-            useUnifiedTopology: true,
-        })
-
-        isConnected = true;
-
-        console.log('MongoDB connected')
-    } catch (error) {
-        console.log(error);
-    }
-}
+    mongoose.set("strictQuery", true);
+    // fail after 8 seconds so the page can show an error instead of hanging
+    await mongoose.connect(process.env.MONGODB_URI, {
+        dbName: "share_prompt",
+        serverSelectionTimeoutMS: 8000,
+    });
+};

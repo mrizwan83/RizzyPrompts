@@ -2,7 +2,7 @@
 
 ![RizzyPrompts Logo](/public/assets/images/logo.svg) 
 
-RizzyPrompts is a modern Next.js 13 full-stack application that allows users to explore a collection of AI prompts, share their own ideas, collaborate with others, and vote on the most inspiring prompts in the field of artificial intelligence.
+RizzyPrompts is a modern Next.js 16 full-stack application that allows users to explore a collection of AI prompts, share their own ideas, collaborate with others, and vote on the most inspiring prompts in the field of artificial intelligence.
 
 ## Installation
 
@@ -26,11 +26,13 @@ npm install
 Ensure you have the necessary API keys for Google, GitHub, and MongoDB, and place them in the .env file:
 
 ```plaintext
-GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_ID=your-google-client-id
 GOOGLE_CLIENT_SECRET=your-google-client-secret
-GITHUB_CLIENT_ID=your-github-client-id
-GITHUB_CLIENT_SECRET=your-github-client-secret
+GITHUB_ID=your-github-client-id
+GITHUB_SECRET=your-github-client-secret
 MONGODB_URI=your-mongodb-uri
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=any-long-random-string
 ```
 
 4. Start the development server:
@@ -49,7 +51,7 @@ Explore a curated collection of AI prompts, share your own ideas, collaborate wi
 
 RizzyPrompts is built with the following technologies:
 
-- Next.js 13
+- Next.js 16
 - NextAuth for authentication
 - MongoDB for data storage
 - Tailwind CSS for styling
@@ -57,7 +59,7 @@ RizzyPrompts is built with the following technologies:
 
 ## Deployment
 
-RizzyPrompts is deployed on Vercel and can be accessed at https://rizzyprompts.com.
+RizzyPrompts is deployed on Vercel and can be accessed at https://rizzy-prompts.vercel.app.
 
 ## Contributing
 
@@ -73,7 +75,7 @@ RizzyPrompts is licensed under the MIT License.
 
 ## Live Demo
 
-Visit https://rizzyprompts.com to see a live demo of RizzyPrompts.
+Visit https://rizzy-prompts.vercel.app to see a live demo of RizzyPrompts.
 
 ## Contact Information
 
